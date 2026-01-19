@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Text:wght@800;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --bg-primary: #12141d;
+  --bg-secondary: #212534;
+  /* Slightly lighter for cards */
+  --bg-tertiary: #2b3042;
+
+  --text-primary: #ffffff;
+  --text-secondary: #90a0b0;
+  --text-accent: #f99e1a;
+
+  --accent-color: #f99e1a;
+  --accent-blue: #00dcf5;
+  --accent-pink: #d63384;
+
+  --font-heading: 'Big Shoulders Stencil Text', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  /* OW UI is often sharper */
+
+  --skew-deg: -10deg;
+  /* Standard OW slant */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 18px;
+  /* Rajdhani is a bit small */
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: url('https://overfast-api.tekrop.fr/static/maps/midtown-screenshot.jpg');
+  /* Subtle texture */
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: multiply;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 20, 29, 0.95);
+  /* Heavy tint over the bg image */
+  z-index: -1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* OW Style Skew Helper */
+.skew-box {
+  transform: skewX(var(--skew-deg));
+}
+
+.skew-box>* {
+  transform: skewX(calc(var(--skew-deg) * -1));
+  /* unskew content */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0c10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border: 1px solid #444;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+.container {
+  max-width: 1400px;
+  /* Wider for charts */
+  margin: 0 auto;
+  padding: 0 1rem;
+}

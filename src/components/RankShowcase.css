@@ -1,0 +1,167 @@
+.rank-showcase {
+    background: var(--bg-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    border-left: 4px solid var(--accent-color);
+    max-width: 800px;
+}
+
+.rank-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.5rem;
+    transform: skewX(calc(var(--skew-deg) * -1));
+}
+
+.season-select-wrapper {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.season-label {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+}
+
+.season-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.2rem 0.8rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: white;
+    transition: all var(--transition-fast);
+}
+
+.season-dropdown.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border: 1px dashed #666;
+}
+
+.season-dropdown:not(.disabled):hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent-color);
+}
+
+.platform-idx {
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+}
+
+.ranks-grid {
+    display: flex;
+    gap: 2rem;
+    transform: skewX(calc(var(--skew-deg) * -1));
+}
+
+.rank-slot {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.role-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid transparent;
+}
+
+.role-label.tank {
+    color: #fa9c1e;
+    border-color: #fa9c1e;
+}
+
+.role-label.damage {
+    color: #d63384;
+    border-color: #d63384;
+}
+
+.role-label.support {
+    color: #00dcf5;
+    border-color: #00dcf5;
+}
+
+.rank-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.rank-icon-wrapper {
+    position: relative;
+    width: 64px;
+    height: 64px;
+}
+
+.main-rank-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+
+.rank-division {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.rank-peak {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.rank-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    opacity: 0.3;
+}
+
+.unranked-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .ranks-grid {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .rank-slot {
+        flex-direction: row;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 0.5rem 1rem;
+    }
+}

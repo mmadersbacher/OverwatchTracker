@@ -1,0 +1,76 @@
+.hero-card {
+    display: block;
+    position: relative;
+    background: var(--bg-secondary);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    text-decoration: none;
+    /* Slant the container */
+    transform: skewX(var(--skew-deg));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.hero-card:hover {
+    transform: skewX(var(--skew-deg)) translateY(-5px) scale(1.02);
+    border-color: #fff;
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.5);
+    /* Hard shadow */
+    z-index: 10;
+}
+
+.card-image-wrapper {
+    width: 120%;
+    /* wider to cover skew gaps */
+    margin-left: -10%;
+    aspect-ratio: 3/4;
+    position: relative;
+    background: var(--bg-tertiary);
+    overflow: hidden;
+    /* Unskew image so it looks normal */
+    transform: skewX(calc(var(--skew-deg) * -1));
+}
+
+.hero-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.hero-card:hover .hero-portrait {
+    transform: scale(1.1);
+}
+
+.hero-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 0, 0, 0.8);
+    /* Unskew text container */
+    transform: skewX(calc(var(--skew-deg) * -1));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid white;
+}
+
+.hero-name {
+    color: white;
+    font-size: 1.8rem;
+    /* Big Shoulders is condensed, needs size */
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.hero-role {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+}

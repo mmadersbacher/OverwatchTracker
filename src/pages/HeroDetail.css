@@ -1,0 +1,237 @@
+.hero-detail-page {
+    padding: 2rem 0;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 2rem;
+    transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+.hero-header {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+}
+
+.hero-portrait-large {
+    flex-shrink: 0;
+    width: 300px;
+    height: 400px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    background: var(--bg-tertiary);
+}
+
+.hero-portrait-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-summary {
+    flex: 1;
+}
+
+.detail-name {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.role-badge.tank {
+    background: rgba(250, 156, 30, 0.2);
+    color: #fa9c1e;
+    border: 1px solid #fa9c1e;
+}
+
+.role-badge.damage {
+    background: rgba(214, 51, 132, 0.2);
+    color: #d63384;
+    border: 1px solid #d63384;
+}
+
+.role-badge.support {
+    background: rgba(0, 220, 245, 0.2);
+    color: #00dcf5;
+    border: 1px solid #00dcf5;
+}
+
+.detail-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 800px;
+}
+
+.detail-meta {
+    display: flex;
+    gap: 2rem;
+    color: var(--text-secondary);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hero-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.stats-card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stats-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+.hp-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.hp-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.hp-total {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: white;
+    text-align: right;
+}
+
+.abilities-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    font-style: italic;
+}
+
+.abilities-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.ability-card {
+    display: flex;
+    gap: 1rem;
+    background: var(--bg-secondary);
+    /* Using secondary instead of tertiary contrast */
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: border-color var(--transition-fast);
+}
+
+.ability-card:hover {
+    border-color: var(--accent-color);
+}
+
+.ability-icon {
+    width: 64px;
+    height: 64px;
+    background: #252a3b;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ability-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ability-content h4 {
+    margin-bottom: 0.3rem;
+    color: white;
+}
+
+.ability-content p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+    .hero-header {
+        flex-direction: column;
+    }
+
+    .hero-portrait-large {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+    }
+
+    .hero-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
