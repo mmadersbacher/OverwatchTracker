@@ -1,16 +1,41 @@
-# React + Vite
+# Overwatch Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app for looking up Overwatch 2 player stats, ranks and hero info. Built with React and Vite on top of the community [OverFast API](https://github.com/TeKrop/overfast-api).
 
-Currently, two official plugins are available:
+I built it mainly to get comfortable with React — hooks, routing and data fetching — against a real API instead of a toy example.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Search players by BattleTag and open their profile
+- Competitive ranks, endorsement level and career summary
+- Per-hero and per-role stats with charts (Recharts)
+- Hero browser with abilities and details
+- Map list
+- Handles the messy parts of a real API: private profiles, rate limits and 404s
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech
 
-## Expanding the ESLint configuration
+- React 19 + React Router
+- Vite
+- Recharts for the stat charts
+- OverFast API as the data source (no API key needed)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the URL Vite prints (usually http://localhost:5173).
+
+Production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Note
+
+Stats come from the OverFast API, which reads public Blizzard career profiles. If a profile is set to private, its data won't show up.
